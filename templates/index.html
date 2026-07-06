@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OCR Character Recognition</title>
+</head>
+<body>
+
+<h1>OCR Character Recognition</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <h3>Upload ảnh</h3>
+    <input type="file"
+           name="single_images"
+           multiple
+           accept="image/*">
+
+    <br><br>
+
+    <h3>Upload thư mục</h3>
+    <input type="file"
+           name="folder_images"
+           webkitdirectory
+           directory
+           multiple>
+
+    <br><br>
+
+    <button type="submit">
+        Nhận dạng
+    </button>
+
+</form>
+
+<hr>
+
+{% for r in results %}
+<div>
+
+    <h3>{{r.name}}</h3>
+
+    Ký tự:
+    <b>{{r.char}}</b>
+
+    <br>
+
+    Độ tin cậy:
+    {{r.conf}}%
+
+</div>
+<hr>
+{% endfor %}
+
+</body>
+</html>
