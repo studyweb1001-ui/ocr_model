@@ -3,4 +3,3 @@ gunicorn
 tensorflow==2.19.0
 numpy
 opencv-python-headless
-python-3.11.9
